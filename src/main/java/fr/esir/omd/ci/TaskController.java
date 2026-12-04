@@ -39,13 +39,12 @@ public class TaskController {
     }
 
     private void saveTask(String format) {
-
+        logger.trace("Appel de saveTask avec le format : {}", format);
         String title = titleField.getText();
         String description = descriptionField.getText();
 
         if (title.isEmpty() || description.isEmpty()) {
-            System.out.println("Les champs Titre et Description doivent être remplis.");
-            logger.warn("Les champs Titre et Description doivent être remplis.");// ajout d'un warning dans le logger
+            logger.warn("Les champs Titre et Description doivent être remplis.");
             return;
         }
 
@@ -67,7 +66,7 @@ public class TaskController {
                     System.out.println("Format non supporté : " + format);
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            logger.error("Erreur lors de l'enregistrement de la tâche '{}' au format {}", title, format, e);
         }
     }
 }
